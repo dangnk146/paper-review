@@ -26,28 +26,6 @@ Bộ kỹ năng (Antigravity Skill) chuyên sâu để phân tích, kiểm toán
 └── README.md
 ```
 
-## Cài đặt & Sử dụng trong Antigravity
-
-### Cài đặt toàn cục (Global Skill — dùng cho mọi dự án)
-Clone trực tiếp repository này vào thư mục skill toàn cục:
-- **Windows (PowerShell)**:
-  ```powershell
-  git clone https://github.com/dangnk146/paper-review.git "$env:USERPROFILE\.gemini\config\skills\dl-paper-review"
-  ```
-- **macOS / Linux**:
-  ```bash
-  git clone https://github.com/dangnk146/paper-review.git ~/.gemini/config/skills/dl-paper-review
-  ```
-
-### Cài đặt riêng cho một dự án (Workspace Skill)
-Clone trực tiếp vào thư mục `.agents/skills/dl-paper-review` trong workspace của bạn:
-```bash
-git clone https://github.com/dangnk146/paper-review.git .agents/skills/dl-paper-review
-```
-
-### Cách kích hoạt
-Cung cấp đường dẫn file PDF/DOCX bài báo Deep Learning và yêu cầu:
-> *"Dùng skill `dl-paper-review` phân tích và phản biện bài báo `@paper.pdf`, xuất ra `index.html`."*
 
 ## Tài liệu tham khảo ý tưởng
 Các cơ chế chấm điểm, kiểm chứng hoài nghi và kiểm soát thiên lệch được nghiên cứu và tổng hợp từ:
