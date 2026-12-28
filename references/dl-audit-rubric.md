@@ -63,7 +63,12 @@ Gồm hai khối phân tách rõ ràng (song hành 1-1 giữa `REVIEW VIE` và `
 
 ### Lăng kính 4: Tính minh bạch trên văn bản & Trình bày
 - Kiểm tra mức độ tái tạo trên văn bản: số lượng mẫu từng tập, tiêu chí loại trừ, siêu tham số (optimizer, LR, lịch trình LR, weight decay, dropout, số nhóm normalization, tỷ số nén attention, random seed), thống nhất nguồn dữ liệu/đạo đức và tình trạng công bố mã nguồn.
-- Kiểm tra phân tích ca thất bại (failure cases) thay vì chỉ chọn lọc minh họa đẹp, cùng chất lượng hình vẽ (chú giải màu, nhãn trục, mã ca bệnh, khớp số thứ tự hình/bảng).
+- **Bắt buộc Kiểm toán Trực quan Từng Hình vẽ (`Visual Figure-by-Figure Audit`)**: Trích xuất toàn bộ `Figure 1..N` từ PDF vào `assets/figures/` để nhúng vào Cột 1 Phần A và kiểm tra từng hình theo 5 điểm:
+  1. *Khớp lời văn & công thức*: Thứ tự khối, hướng mũi tên, nhánh điều kiện/cộng dư và kích thước nhân trên sơ đồ có khớp văn bản và phương trình không?
+  2. *Đúng chiều dữ liệu (2D vs 3D)*: Bài báo 3D có vô tình dùng hình minh họa tensor 2D hoặc lưới nhân 2D không?
+  3. *Hợp lệ toán học & thống kê trên hình*: Phép cộng dư có đặt sau Softmax không? Ma trận nhầm lẫn có bị chuẩn hóa ngược theo cột không? Biểu đồ hộp/bar có lỗi tỷ lệ trục không?
+  4. *Đủ nhãn đọc hiểu*: Có đầy đủ chú giải màu (color legend), thanh màu (colorbar), nhãn trục kèm đơn vị, mã ca bệnh và chỉ số từng ca không?
+  5. *Chống chọn lọc thiên lệch*: Hình trực quan kết quả có lặp bảng thừa hoặc chỉ chọn vài lát cắt đẹp mà bỏ qua ca thất bại (`failure cases`) không?
 
 ---
 

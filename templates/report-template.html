@@ -552,8 +552,58 @@
       font-size: 12.6px;
       line-height: 1.54;
     }
-    .figure-box-title { font-weight: 700; color: #0f172a; margin-bottom: 4px; }
-    .figure-visual-note { margin-top: 5px; color: #9a3412; background: #fff7ed; padding: 5px 8px; border-radius: 5px; font-size: 12.2px; }
+    .figure-box-title { font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+    .paper-fig-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px;
+      margin: 6px 0 7px 0;
+      cursor: zoom-in;
+      transition: box-shadow 0.16s, border-color 0.16s;
+    }
+    .paper-fig-img:hover {
+      border-color: #2563eb;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.18);
+    }
+    .figure-caption-text { font-size: 12.2px; color: #475569; margin-bottom: 4px; }
+    .figure-visual-note { margin-top: 5px; color: #9a3412; background: #fff7ed; padding: 6px 9px; border-radius: 5px; border-left: 3px solid #ea580c; font-size: 12.2px; }
+    .figure-visual-note.ok-note { color: #166534; background: #f0fdf4; border-left-color: #22c55e; }
+
+    /* Fullscreen Image Lightbox */
+    .img-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 24px;
+      z-index: 500;
+      cursor: zoom-out;
+    }
+    .img-lightbox.open { display: flex; }
+    .img-lightbox img {
+      max-width: 94vw;
+      max-height: 84vh;
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 8px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      cursor: default;
+    }
+    .img-lightbox-cap {
+      color: #f8fafc;
+      margin-top: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: center;
+      max-width: 90vw;
+    }
 
     /* Part A Highlight Marks (Vivid Severity Semantics) */
     mark.hl {
@@ -1096,6 +1146,10 @@
     </div>
   </section>
 
+  <div class="img-lightbox" id="img-lightbox" role="dialog" aria-modal="true">
+    <img id="img-lightbox-pic" src="" alt="" />
+    <div class="img-lightbox-cap" id="img-lightbox-cap"></div>
+  </div>
   <svg id="connector-svg" aria-hidden="true"></svg>
   <div class="focus-bar" id="focus-bar"></div>
   <div class="toast" id="toast"></div>
@@ -1346,7 +1400,32 @@
 
       window.addEventListener('scroll', redrawConnectors, { passive: true });
       window.addEventListener('resize', redrawConnectors);
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') clearAllFocus(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const lb = document.getElementById('img-lightbox');
+          if (lb && lb.classList.contains('open')) lb.classList.remove('open');
+          else clearAllFocus();
+        }
+      });
+
+      // Click-to-zoom lightbox for extracted PDF figures
+      const lightbox = document.getElementById('img-lightbox');
+      const lbImg = document.getElementById('img-lightbox-pic');
+      const lbCap = document.getElementById('img-lightbox-cap');
+      document.addEventListener('click', (e) => {
+        const figImg = e.target.closest('img.paper-fig-img');
+        if (figImg && lightbox) {
+          lbImg.src = figImg.src;
+          lbImg.alt = figImg.alt || '';
+          lbCap.textContent = figImg.dataset.caption || figImg.alt || '';
+          lightbox.classList.add('open');
+        }
+      });
+      if (lightbox) {
+        lightbox.addEventListener('click', (e) => {
+          if (e.target === lightbox || e.target === lbCap) lightbox.classList.remove('open');
+        });
+      }
 
       function applyFilters() {
         const sec = filterSection.value;

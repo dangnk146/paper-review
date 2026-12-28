@@ -77,9 +77,12 @@ flowchart TD
     S4 --> S5["Giai đoạn 5 (Chủ động hỏi người dùng):\nXuất file Word song ngữ <PAPER_ID>_reviewer.docx\ntừ templates/review-template.docx"]
 ```
 
-### Giai đoạn 0: Thu nhận toàn diện & Kiểm tra trực quan
+### Giai đoạn 0: Thu nhận toàn diện, Trích xuất Hình vẽ & Kiểm tra trực quan
 1. Đọc toàn bộ bản thảo bằng `read_file` theo cửa sổ 6–10 trang (`page_text`) từ trang 1 đến hết tài liệu tham khảo.
-2. **Bắt buộc soi trực quan (`page_image`)** mọi trang chứa sơ đồ kiến trúc, biểu đồ kết quả, ma trận nhầm lẫn và ảnh minh họa định tính.
+2. **Bắt buộc trích xuất & soi trực quan TOÀN BỘ hình vẽ của bài báo (`Figure 1..N`)**:
+   - Đọc trực quan (`page_image`) mọi trang chứa sơ đồ kiến trúc, biểu đồ kết quả, ma trận nhầm lẫn và ảnh minh họa định tính.
+   - **Trích xuất ảnh thật từng hình từ PDF** vào thư mục `assets/figures/fig1.png` ... `figN.png` bằng `pymupdf` (`page.get_pixmap(clip=rect, dpi=180)` theo đúng vùng bao hình vẽ phía trên từng chú thích `Figure X:` để giữ nguyên cả hình vẽ vector, mũi tên và nhãn chữ; lưu ý đây là thao tác bóc tách tài liệu PDF, **không phải chạy mã nguồn của bài báo**).
+   - Mở kiểm tra lại từng ảnh đã cắt bằng `read_file` để chắc chắn không bị cắt mất nhãn và rà soát đủ 5 tiêu chí kiểm toán trực quan (đối chiếu chữ–sơ đồ–công thức, 2D vs 3D, thứ tự chuẩn hóa xác suất, chú giải/nhãn trục, ca thất bại).
 3. Xác định Venue mục tiêu (Tạp chí Q1 hay Hội nghị Top AI), miền DL và lập **Bảng 4–7 Từ khóa Hạt nhân**.
 
 ### Giai đoạn 1: Chuẩn bị & Giải mã Bản chất (Phần 0)
@@ -107,7 +110,7 @@ Thực hiện kiểm toán qua 4 lăng kính trong [references/dl-audit-rubric.m
 ### Giai đoạn 4: Chuẩn hóa Văn phong 2-Pass & Lắp ráp `index.html` Theo khối
 1. Áp dụng bộ lọc 2-Pass của `/vietnamese-academic-writing` cho toàn bộ tiếng Việt (Phần 0, Phần A, Phần B VI) và `ACAD018` cho Phần B EN.
 2. Khởi tạo `index.html` từ [templates/report-template.html](templates/report-template.html) với các điểm neo comment (`INSERT_P0_COL1`, `INSERT_P0_COL2`, `INSERT_COL1_SECTIONS`, `INSERT_COL2_CARDS`, `INSERT_COL3_CARDS`, `INSERT_PARTB_VI`, `INSERT_PARTB_EN`).
-3. Điền từng khối độc lập bằng `edit_file` để tuyệt đối không bị cắt cụt nội dung.
+3. Điền từng khối độc lập bằng `edit_file` để tuyệt đối không bị cắt cụt nội dung. Trong Cột 1 Phần A, **nhúng trực tiếp toàn bộ ảnh đã trích xuất (`<img class="paper-fig-img" src="assets/figures/figX.png" ... />`) vào trong từng `.figure-box`** kèm chú thích gốc và hộp `Ghi chú soi trực quan` để người đọc bấm phóng to đối chiếu ngay với câu hỏi ở Cột 2.
 4. Chạy kiểm định cuối cùng: 0 placeholder sót lại, khớp 1-1 mã `P0-*` (Phần 0) và `Q*` (Phần A & nhảy chéo Phần B), cú pháp JS hợp lệ và 0 lỗi từ cấm `/vietnamese-academic-writing`.
 
 ### Giai đoạn 5: Hỏi chủ động & Xuất file Word Song ngữ (`<PAPER_ID>_reviewer.docx`)
