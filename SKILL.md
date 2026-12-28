@@ -46,8 +46,9 @@ Mọi phân tích đánh giá **đúng bản chất toán học, phương pháp 
    - *Chống lạm phát điểm (Anti-Score-Inflation)*: Không chấm $\ge 7/10$ cho bản thảo trước vòng chỉnh sửa nếu thiếu tính mới rõ rệt hoặc còn bất kỳ lỗi cốt lõi (Major) nào chưa được chứng minh.
    - *Chống Anchoring Bias*: Đánh giá tách bạch giữa lỗi có thể khắc phục trong 1 vòng chỉnh sửa (`Major Revision`) với lỗi phá hỏng tiền đề cốt lõi (`Reject`).
    - *Chống Groupthink & Altruism Fatigue*: Giữ lập trường phản biện có trách nhiệm, am hiểu sâu và mang tính xây dựng (`Knowledgeable + Responsible + Benign-but-Critical`), không chê bai vô căn cứ nhưng không bỏ qua lỗi kỹ thuật.
-3. **TUÂN THỦ NGHIÊM NGẶT `/vietnamese-academic-writing`**:
+3. **TUÂN THỦ NGHIÊM NGẶT `/vietnamese-academic-writing` & VĂN PHONG PHẢN BIỆN Q1 THỰC TẾ**:
    - Toàn bộ nội dung tiếng Việt (Phần 0 Cột 2, Phần A Cột 2–3, Phần B bản VI) phải qua quy trình 2-Pass: neo 4–7 từ khóa hạt nhân, cấm từ so sánh nhất (`nhất`, `tốt nhất`, `hoàn hảo`, `tuyệt đối`, `triệt để`, `hàng đầu`, `duy nhất`), cấm ngôn từ giật gân/suồng sã, cấm dấu gạch ngang dài `—` giữa câu tiếng Việt, cấm văn mẫu AI và từ khẩu ngữ (`Ở Hình`, `Ở Bảng`).
+   - **Nguyên tắc "Bản chất trước, Neo số liệu tối giản" ở Phần B và file Word**: Kiểm toán số học/công thức kỹ ở hậu trường và Phần A, nhưng khi viết báo cáo Phần B phải diễn đạt theo logic phương pháp luận gọn gàng, dễ đọc như phản biện viên tạp chí Q1 thật; không nhồi chuỗi độ đo, ma trận, phép tính hay công thức thô dày đặc trong văn xuôi, chỉ giữ 1–2 ví dụ neo tiêu biểu khi cần định vị lỗi.
    - Bản tiếng Anh ở Phần B (`REVIEW EN`) tuân thủ quy tắc `ACAD018` (tự nhiên, động từ trực tiếp, không dùng từ AI Tier 1A/1B).
 4. **CHỐNG ẢO GIÁC & HỢP ĐỒNG BẰNG CHỨNG (`Zero-Hallucination & Evidence Grounding`)**:
    - Mọi highlight ở Phần 0 và Phần A phải là **chuỗi nguyên văn chính xác** xuất hiện trong bài báo.

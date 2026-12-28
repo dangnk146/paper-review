@@ -34,7 +34,25 @@ Phần 0 có yêu cầu đặc thù: **người đọc không làm đúng chuyê
 
 ---
 
-## 3. Các Nhóm Từ & Cấu trúc Cấm trong Tiếng Việt Học thuật
+## 3. Nguyên tắc Viết Phản biện Chuẩn Tạp chí Q1: "Bản chất trước, Neo số liệu tối giản" (Human Q1 Reviewer Style)
+
+Tách biệt rõ **chiều sâu kiểm toán nội bộ** (tự tính lại từng fold, kiểm tra từng phương trình, soi từng bảng ở bước phân tích và Phần A) với **cách diễn đạt trong Báo cáo Phản biện chính thức (Phần B & file Word `.docx`)**:
+
+1. **Diễn giải theo bản chất phương pháp luận trước, tránh nhồi nhét chuỗi số liệu (`Concept-First, Minimal-Anchor Numbers`)**:
+   - Không lặp lại dày đặc các chuỗi số thập phân gạch chéo (ví dụ: `0,881 / 0,800 / 0,753` so với `0,840 / 0,757 / 0,721`) hay chép lại toàn bộ hàng/cột bảng số liệu vào trong đoạn văn xuôi.
+   - Chỉ giữ **tối đa 1–2 con số hoặc ví dụ đại diện** khi thực sự cần để định vị lỗi (ví dụ: chỉ ra rằng hàng trung bình của mô hình đối chứng bị tính thiếu Fold 1, thay vì liệt kê đủ 6 giá trị sai kèm 6 giá trị đúng và cả biểu thức cộng chia).
+2. **Chuyển hóa công thức toán và độ đo thành ngôn ngữ khoa học mạch lạc**:
+   - Không thả công thức thô rối mắt (`w_c = 1 / (Σ y_{i,c})²`, `128³ = 2.097.152`) hay chuỗi tên thước đo liên tiếp giữa văn xuôi.
+   - Diễn đạt trực tiếp cơ chế lỗi bằng lời rõ nghĩa (ví dụ: *"trọng số lớp chưa được chuẩn hóa theo tổng trọng số và thiếu hằng số ổn định ở mẫu số nên có nguy cơ chia cho 0 khi ca bệnh không có vùng u tăng quang"*).
+3. **Giữ cấu trúc từng nhận xét cô đọng, dễ đọc như phản biện viên thực tế**:
+   - **Tóm tắt bài báo**: Nêu ngắn gọn bài toán, kiến trúc lõi, quy mô dữ liệu và xu hướng cải thiện chính (tránh đọc lại bảng số liệu).
+   - **Đánh giá Tổng quan**: Cân bằng ghi nhận điểm hợp lý và nêu khái quát các nhóm hạn chế chính trong 1–2 câu mỗi trụ cột, không lặp lại chi tiết các Major Comments.
+   - **Major Comments**: Mỗi phần `Vấn đề:`, `Phân tích:`, `Yêu cầu chỉnh sửa:` dài gọn **2–4 câu mạch lạc** (chỉ tách 2 ý ngắn khi thật cần thiết), tập trung vào nguyên nhân kỹ thuật, tác động khoa học/lâm sàng và hướng khắc phục cụ thể.
+   - **Minor Comments**: Súc tích trong 1–3 câu mỗi mục, chỉ rõ vị trí và gợi ý chỉnh sửa.
+
+---
+
+## 4. Các Nhóm Từ & Cấu trúc Cấm trong Tiếng Việt Học thuật
 
 - **Từ so sánh nhất & khẳng định tuyệt đối (`Zero-Superlative`)**:
   - Cấm: `nhất`, `tốt nhất`, `cao nhất`, `hoàn hảo`, `tuyệt đối`, `triệt để`, `số 1`, `hàng đầu`, `vượt trội nhất`, `đột phá nhất`, `duy nhất`.
@@ -53,7 +71,7 @@ Giữ nguyên các thuật ngữ tiếng Anh chuẩn ngành: `dataset`, `backbon
 
 ---
 
-## 4. Quy chuẩn Bản Tiếng Anh Phần B (`REVIEW EN` — `ACAD018`)
+## 5. Quy chuẩn Bản Tiếng Anh Phần B (`REVIEW EN` — `ACAD018`)
 
 Song hành 1-1 với bản tiếng Việt về toàn bộ 7 mục, số liệu và khuyến nghị, đồng thời tránh văn mẫu AI:
 - Cấm từ vựng AI Tier 1A/1B: `delve`, `tapestry`, `realm`, `pivotal`, `underscores`, `meticulous`, `cutting-edge`, `showcasing`, `holistic`, `synergy`, `interplay`, `utilize`, `in order to`, `serves as`, `paves the way`, `notably,`, `importantly,`.
