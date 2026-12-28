@@ -9,6 +9,7 @@ Bộ kỹ năng (Antigravity Skill) chuyên sâu để phân tích, kiểm toán
   1. **Phần 0 — Chuẩn bị & Giải mã Bản chất (2 cột đồng bộ highlight)**: Tóm lược ngắn gọn cho người ngoài ngành hiểu bản chất bài toán, kiểm chứng *Research Gap* có thực sự tồn tại hay không, cơ chế cốt lõi và đối chiếu thực tế với SOTA.
   2. **Phần A — Ma trận Soi chiếu 3 cột đồng bộ**: Cột 1 (toàn văn tiếng Anh có highlight theo mức độ, KaTeX, bảng biểu, ghi chú soi trực quan hình vẽ) | Cột 2 (câu hỏi "Tại sao?" & phản biện chuyên sâu) | Cột 3 (3 trạng thái đánh giá khả năng trả lời từ paper hiện tại, yêu cầu chỉnh sửa và hướng nghiên cứu mở rộng).
   3. **Phần B — Báo cáo Phản biện Học thuật chuẩn mẫu Word (Song ngữ VI / EN)**: Định dạng trang Word nộp tạp chí (`REVIEW VIE` / `REVIEW EN`) tách gọn với bảng điểm định lượng đèn giao thông (`1–4`, `Overall 1–10`, `Confidence 1–5`), tổng hợp Area Chair & đánh giá khả năng khắc phục (`Rebuttal Feasibility`), kèm nút nhảy chéo về bằng chứng Phần A, In/Xuất PDF và Copy Review sạch.
+- **Chủ động hỏi xuất file Word song ngữ (`.docx`) theo ID bài báo**: Sau khi hoàn tất `index.html`, skill chủ động hỏi người dùng có muốn xuất luôn file `<PAPER_ID>_reviewer.docx` (gồm cả `REVIEW VIE` và `REVIEW` tiếng Anh tách trang) dựa trên mẫu chuẩn `templates/review-template.docx` hay không.
 - **Kiểm soát thiên lệch & chống ảo giác**: Tích hợp quy trình tự kiểm chứng hoài nghi (`Skeptic Pass`), kiểm soát 5 thiên lệch nhận thức từ `AgentReview`, quy chuẩn hành văn tiếng Việt học thuật (`/vietnamese-academic-writing`) và tiếng Anh tự nhiên (`ACAD018`).
 - **Phân định rõ tiêu chí chấm điểm & quyết định biên tập**: Quy định chi tiết từng bậc điểm và ranh giới rõ ràng giữa `Accept`, `Minor Revision`, `Major Revision`, `Reject` cùng `Major Comment` vs `Minor Comment`.
 
@@ -22,7 +23,8 @@ Bộ kỹ năng (Antigravity Skill) chuyên sâu để phân tích, kiểm toán
 │   ├── forensic-verification.md         # Hợp đồng bằng chứng, 5 kiểm soát thiên lệch, Skeptic Pass
 │   └── academic-review-style.md         # Chuẩn văn phong /vietnamese-academic-writing & ACAD018
 ├── templates/
-│   └── report-template.html             # Mẫu HTML/CSS/JS tĩnh 3 Tab (KaTeX, SVG nối cột, mẫu Word)
+│   ├── report-template.html             # Mẫu HTML/CSS/JS tĩnh 3 Tab (KaTeX, SVG nối cột, mẫu Word)
+│   └── review-template.docx             # Mẫu Word song ngữ (REVIEW VIE + REVIEW EN) đặt tên theo <PAPER_ID>_reviewer.docx
 └── README.md
 ```
 

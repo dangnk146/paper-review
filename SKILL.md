@@ -7,9 +7,11 @@ description: >-
   Phần 0 (Chuẩn bị 2 cột đồng bộ highlight: Nguyên văn paper | Giải mã bản chất, kiểm chứng Gap và đối chiếu SOTA cho người ngoài ngành),
   Phần A (Ma trận soi chiếu 3 cột đồng bộ: Nguyên văn paper có highlight | Câu hỏi "Tại sao?" | Đánh giá khả năng trả lời,
   yêu cầu chỉnh sửa và hướng mở rộng), và Phần B (Báo cáo phản biện học thuật song ngữ Việt-Anh theo chuẩn /vietnamese-academic-writing
-  kèm bảng điểm định lượng, phân định rõ Major/Minor Revision và đánh giá khả năng khắc phục).
+  kèm bảng điểm định lượng, phân định rõ Major/Minor Revision và đánh giá khả năng khắc phục). Sau khi hoàn tất index.html,
+  skill chủ động hỏi người dùng có xuất thêm báo cáo phản biện song ngữ (REVIEW VIE + REVIEW EN) ra file Word
+  <PAPER_ID>_reviewer.docx theo mẫu templates/review-template.docx hay không.
   Kích hoạt khi người dùng yêu cầu phân tích paper, review paper Deep Learning, phản biện bài báo AI/Y sinh,
-  tạo file index.html soi chiếu bài báo hoặc đánh giá bản thảo trước khi nộp tạp chí Q1 / hội nghị AI.
+  tạo file index.html soi chiếu bài báo, xuất file Word phản biện hoặc đánh giá bản thảo trước khi nộp tạp chí Q1 / hội nghị AI.
 license: MIT
 metadata:
   version: "2.0.0"
@@ -59,6 +61,7 @@ Mọi phân tích đánh giá **đúng bản chất toán học, phương pháp 
 - [references/forensic-verification.md](references/forensic-verification.md): Hợp đồng bằng chứng, 5 nguyên tắc chống thiên lệch (`AgentReview`), danh mục 14 mã lỗi pháp y Deep Learning, quy trình tự kiểm chứng 4 bước (`Skeptic Pass`), kiểm thử khả năng khắc phục (`Rebuttal Feasibility`) và mục `Giới hạn kiểm tra`.
 - [references/academic-review-style.md](references/academic-review-style.md): Quy chuẩn hành văn `/vietnamese-academic-writing`, hướng dẫn viết **Phần 0 dễ hiểu cho người ngoài ngành nhưng đúng bản chất khoa học**, song ngữ kỹ thuật DL và chuẩn tiếng Anh `ACAD018`.
 - [templates/report-template.html](templates/report-template.html): Mẫu HTML/CSS/JS tĩnh 3 Tab (`Phần 0` | `Phần A` | `Phần B`), bố cục thả dài tự nhiên không thanh cuộn lồng nhau, đường nối SVG cong + Spotlight + thanh điều hướng nhanh giữa các cột, hệ thống màu sắc thái theo độ quan trọng, trang Review chuẩn mẫu Word, KaTeX, nhảy chéo Phần B → Phần A, In/Xuất PDF và Copy Review chuẩn Word (VI/EN).
+- [templates/review-template.docx](templates/review-template.docx): Mẫu Word (`.docx`) song ngữ chuẩn nộp tạp chí gồm Phần 1 (`REVIEW VIE`) và Phần 2 (`REVIEW` tiếng Anh) tách trang, giữ nguyên header tên tạp chí + ngày (`{{JOURNAL_NAME}}`, `{{REVIEW_DATE}}`), số trang footer, tiêu đề đỏ (`Title`), mục xanh dương đậm (`Heading 2`), bullet chuẩn và tiêu đề Major Comment đỏ (`#EE0000`).
 
 ---
 
@@ -70,6 +73,7 @@ flowchart TD
     S1 --> S2["Giai đoạn 2: Soi chiếu pháp y 4 góc nhìn (Phần A)\n(Kiến trúc/Toán | Dữ liệu/Thống kê/Số học | Tính mới/Trích dẫn | Minh bạch/Trình bày)"]
     S2 --> S3["Giai đoạn 3: Cổng Kiểm chứng Hoài nghi (Skeptic Pass)\n+ Kiểm toán số học + Tra cứu web + Tổng hợp Area Chair\n(Chấm điểm 1-10 & phân định Accept/Minor/Major/Reject)"]
     S3 --> S4["Giai đoạn 4: Chuẩn hóa Văn phong 2-Pass\n(/vietnamese-academic-writing + ACAD018 EN)\n& Lắp ráp index.html theo khối + Xác thực chéo"]
+    S4 --> S5["Giai đoạn 5 (Chủ động hỏi người dùng):\nXuất file Word song ngữ <PAPER_ID>_reviewer.docx\ntừ templates/review-template.docx"]
 ```
 
 ### Giai đoạn 0: Thu nhận toàn diện & Kiểm tra trực quan
@@ -104,3 +108,18 @@ Thực hiện kiểm toán qua 4 lăng kính trong [references/dl-audit-rubric.m
 2. Khởi tạo `index.html` từ [templates/report-template.html](templates/report-template.html) với các điểm neo comment (`INSERT_P0_COL1`, `INSERT_P0_COL2`, `INSERT_COL1_SECTIONS`, `INSERT_COL2_CARDS`, `INSERT_COL3_CARDS`, `INSERT_PARTB_VI`, `INSERT_PARTB_EN`).
 3. Điền từng khối độc lập bằng `edit_file` để tuyệt đối không bị cắt cụt nội dung.
 4. Chạy kiểm định cuối cùng: 0 placeholder sót lại, khớp 1-1 mã `P0-*` (Phần 0) và `Q*` (Phần A & nhảy chéo Phần B), cú pháp JS hợp lệ và 0 lỗi từ cấm `/vietnamese-academic-writing`.
+
+### Giai đoạn 5: Hỏi chủ động & Xuất file Word Song ngữ (`<PAPER_ID>_reviewer.docx`)
+Ngay sau khi bàn giao `index.html` (trừ trường hợp người dùng đã yêu cầu xuất Word ngay từ đầu), **chủ động hỏi người dùng**:
+> *"Bạn có muốn xuất thêm báo cáo phản biện song ngữ (REVIEW VIE + REVIEW EN) ra file Word `<PAPER_ID>_reviewer.docx` theo mẫu chuẩn tạp chí không?"*
+
+Khi người dùng đồng ý (hoặc đã yêu cầu sẵn):
+1. **Quy tắc đặt tên tệp theo ID bài báo (`<PAPER_ID>`)**:
+   - Trích xuất chính xác `Manuscript Number` / `Paper ID` trên trang đầu bài báo (ví dụ: `BSPC-D-26-18712` $\rightarrow$ `BSPC-D-26-18712_reviewer.docx`, hoặc mã arXiv `2501.12345` $\rightarrow$ `2501.12345_reviewer.docx`).
+   - Nếu bản thảo không có mã ID định danh, đặt theo tên file bài báo gốc đã chuẩn hóa (`<paper-filename>_reviewer.docx`).
+   - **Kiểm tra an toàn ghi đè**: Nếu `<PAPER_ID>_reviewer.docx` đã tồn tại trong thư mục làm việc, phải hỏi xác nhận trước khi ghi đè hoặc đề xuất thêm hậu tố phân biệt (ví dụ `<PAPER_ID>_<model-name>_reviewer.docx`).
+2. **Quy trình sinh `.docx` từ `templates/review-template.docx` (Không chạy code của bài báo)**:
+   - Mở `templates/review-template.docx` bằng `python-docx` để kế thừa nguyên vẹn bộ style (`Title`, `Heading 2`, `List Paragraph`, `Normal`), lề trang, header (`{{JOURNAL_NAME}}`, `{{REVIEW_DATE}}`), footer đánh số trang và màu đỏ `#EE0000` cho tiêu đề `Comment X`.
+   - Cập nhật `{{JOURNAL_NAME}}` (tên tạp chí/hội nghị) và `{{REVIEW_DATE}}` (`DD/MM/YYYY`) trong header.
+   - Đổ nội dung **Phần 1 (`REVIEW VIE`)** đồng bộ với trang Word ở Phần B của `index.html`, chèn ngắt trang (`doc.add_page_break()`), sau đó đổ **Phần 2 (`REVIEW`)** bản tiếng Anh tương ứng.
+   - Lưu thành `<PAPER_ID>_reviewer.docx` và đọc kiểm tra lại bằng `read_file` (`page_image`) để đảm bảo sạch định dạng và không còn chuỗi giữ chỗ `<<...>>` hoặc `{{...}}`.
